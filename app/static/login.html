@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitoring — Вход</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="/ui/styles.css" />
+    <script defer src="/ui/common.js"></script>
+    <script defer src="/ui/auth.js"></script>
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; style-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' ws: wss:;" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="brand">Monitoring</div>
+        <div class="spacer"></div>
+        <nav class="row-actions">
+            <button class="btn btn-small" id="btn-theme" title="Переключить тему">Тема</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="grid grid-2">
+            <div class="card">
+                <h3>Авторизация</h3>
+                <div class="form">
+                    <label for="login">Логин</label>
+                    <input id="login" placeholder="login" />
+                    <label for="password">Пароль</label>
+                    <input id="password" type="password" placeholder="password" />
+                    <div class="row-actions">
+                        <button class="btn" id="btn-register">Регистрация</button>
+                        <button class="btn btn-primary" id="btn-login">Вход</button>
+                    </div>
+                </div>
+                <div id="auth-out" class="muted" style="margin-top:10px"></div>
+            </div>
+
+            <div class="card">
+                <h3>Подсказки</h3>
+                <p>После входа вы будете автоматически перенаправлены в дашборд, где сможете увидеть графики и подключиться по WebSocket.</p>
+                <p>Пример отправки метрик:</p>
+                <pre class="code" id="curl-snippet">curl -X POST http://localhost:8000/api/stats -H "Content-Type: application/json" -H "X-API-Key: &lt;API_KEY&gt;" -d '{"cpu_usage":35.6,"ram_used":2048,"ram_total":8192,"disk_used":120000,"disk_total":250000}'</pre>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

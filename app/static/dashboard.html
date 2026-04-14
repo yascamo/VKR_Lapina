@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitoring — Дашборд</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="/ui/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="/ui/common.js"></script>
+    <script defer src="/ui/dashboard.js"></script>
+    <link rel="icon" href="data:,">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; style-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' ws: wss:;" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="brand">Monitoring</div>
+        <div class="spacer"></div>
+        <div class="status">
+            <span class="dot" id="ws-dot"></span>
+            <span id="ws-status" class="muted">не подключено</span>
+            <span class="muted" id="last-update"></span>
+        </div>
+        <nav class="row-actions">
+            <button class="btn" id="btn-logout-header">Выход</button>
+            <button class="btn btn-small" id="btn-theme" title="Переключить тему">Тема</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="kpis">
+            <div class="kpi">
+                <div class="label">CPU</div>
+                <div id="kpi-cpu" class="value">—</div>
+                <div class="sub">%</div>
+            </div>
+            <div class="kpi">
+                <div class="label">RAM used</div>
+                <div id="kpi-ram" class="value">—</div>
+                <div class="sub">MiB</div>
+            </div>
+            <div class="kpi">
+                <div class="label">Disk used</div>
+                <div id="kpi-disk" class="value">—</div>
+                <div class="sub">MiB</div>
+            </div>
+            <div class="kpi">
+                <div class="label">Net TX</div>
+                <div id="kpi-net-tx" class="value">—</div>
+                <div class="sub">B/s</div>
+            </div>
+            <div class="kpi">
+                <div class="label">Net RX</div>
+                <div id="kpi-net-rx" class="value">—</div>
+                <div class="sub">B/s</div>
+            </div>
+        </section>
+
+        <section class="grid grid-2">
+            <div class="card">
+                <h3>История и WebSocket</h3>
+                <div class="row-actions">
+                    <button class="btn" id="btn-history">Загрузить последние 100</button>
+                    <button class="btn" id="btn-connect">Подключить WebSocket</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>API Key</h3>
+                <div class="info">
+                    <div><strong>Ваш API ключ:</strong></div>
+                    <div><code id="api-key">—</code></div>
+                    <button class="btn btn-small" id="btn-copy-key" style="margin-top:8px">Копировать</button>
+                    <div class="muted" style="margin-top:8px">Используйте API Key в агенте (заголовок X-API-Key).</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header-toggle" id="alerts-header">
+                    <h3>Алерты</h3>
+                    <span id="alerts-toggle-icon">▼</span>
+                </div>
+                <div id="alerts-content">
+                    <div class="info">
+                        <p>Для получения уведомлений перейдите в Telegram бота и используйте команду:</p>
+                        <code>/auth &lt;ВАШ_API_KEY&gt;</code>
+                    </div>
+                    <div style="margin-top:10px" class="row-actions">
+                        <button class="btn" id="btn-refresh-alerts">Обновить список</button>
+                    </div>
+                    <ul id="alerts-list" style="margin-top:10px;max-height:220px;overflow:auto"></ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Пороги (Thresholds)</h3>
+                <div>
+                    <label>CPU min/max (%)</label>
+                    <input id="thr-cpu-min" placeholder="min" style="width:80px" />
+                    <input id="thr-cpu-max" placeholder="max" style="width:80px" />
+                </div>
+                <div>
+                    <label>RAM max (%)</label>
+                    <input id="thr-ram-max" placeholder="max%" style="width:80px" />
+                </div>
+                <div>
+                    <label>Disk max (%)</label>
+                    <input id="thr-disk-max" placeholder="max%" style="width:80px" />
+                </div>
+                <div style="margin-top:10px" class="row-actions">
+                    <button class="btn" id="btn-load-thresholds">Загрузить</button>
+                    <button class="btn" id="btn-save-thresholds">Сохранить</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-3">
+            <div class="card">
+                <h4>CPU</h4><canvas id="chartCpu"></canvas>
+            </div>
+            <div class="card">
+                <h4>RAM</h4><canvas id="chartRam"></canvas>
+            </div>
+            <div class="card">
+                <h4>Disk</h4><canvas id="chartDisk"></canvas>
+            </div>
+            <div class="card">
+                <h4>Net TX</h4><canvas id="chartNetTx"></canvas>
+            </div>
+            <div class="card">
+                <h4>Net RX</h4><canvas id="chartNetRx"></canvas>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

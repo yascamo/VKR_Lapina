@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Monitoring UI</title>
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+	<link rel="stylesheet" href="/ui/styles.css" />
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script defer src="/ui/app.js"></script>
+	<script>
+		// Конфиг по умолчанию (меняется в app.js)
+		window.UI_CONFIG = { apiBase: location.origin };
+	</script>
+	<link rel="icon" href="data:,">
+	<meta http-equiv="Content-Security-Policy"
+		content="default-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' ws: wss:;" />
+</head>
+
+<body>
+	<header class="header">
+		<div class="brand">Monitoring</div>
+		<div class="spacer"></div>
+		<div class="status">
+			<span class="dot" id="ws-dot"></span>
+			<span id="ws-status" class="muted">не подключено</span>
+			<span class="muted" id="last-update"></span>
+		</div>
+		<button class="btn btn-small" id="btn-theme" title="Переключить тему">Тема</button>
+	</header>
+
+	<main class="container">
+		<section class="grid grid-2">
+			<div class="card">
+				<h3>Авторизация</h3>
+				<div class="form">
+					<label>Логин</label>
+					<input id="login" placeholder="login" />
+					<label>Пароль</label>
+					<input id="password" type="password" placeholder="password" />
+					<div class="row-actions">
+						<button class="btn" id="btn-register">Регистрация</button>
+						<button class="btn btn-primary" id="btn-login">Вход</button>
+						<button class="btn" id="btn-logout">Выход</button>
+					</div>
+				</div>
+				<div class="info">
+					<div>API Key: <code id="api-key">—</code> <button class="btn btn-small" id="btn-copy-key">Копировать</button>
+					</div>
+					<div class="muted">Используйте API Key в агенте (заголовок X-API-Key).</div>
+					<div id="auth-out" class="muted"></div>
+				</div>
+			</div>
+
+			<div class="card">
+				<h3>История и WS</h3>
+				<div class="row-actions">
+					<button class="btn" id="btn-history">Загрузить последние 100</button>
+					<button class="btn" id="btn-connect">Подключить WebSocket</button>
+				</div>
+				<details class="hint">
+					<summary>Подсказка для агента (curl)</summary>
+					<pre class="code"
+						id="curl-snippet">curl -X POST http://localhost:8000/api/stats -H "Content-Type: application/json" -H "X-API-Key: &lt;API_KEY&gt;" -d '{"cpu_usage":35.6,"ram_used":2048,"ram_total":8192,"disk_used":120000,"disk_total":250000}'</pre>
+				</details>
+			</div>
+		</section>
+
+		<section class="grid grid-3">
+			<div class="card">
+				<h4>CPU</h4><canvas id="chartCpu"></canvas>
+			</div>
+			<div class="card">
+				<h4>RAM</h4><canvas id="chartRam"></canvas>
+			</div>
+			<div class="card">
+				<h4>Disk</h4><canvas id="chartDisk"></canvas>
+			</div>
+		</section>
+	</main>
+</body>
+
+</html>
